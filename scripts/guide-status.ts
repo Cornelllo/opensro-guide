@@ -7,9 +7,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { linkedPaths } from '../build/render.ts';
 import { compare, type Snapshot } from '../build/review.ts';
-import { githubJson } from './github.ts';
+import { latestCommit, listTree } from './opensro.ts';
 
-const REPOSITORY = 'repos/opensro-dev/opensro';
 const REVIEW_FILE = fileURLToPath(new URL('../content/review.json', import.meta.url));
 const PAGE_FILE = fileURLToPath(new URL('../index.html', import.meta.url));
 const DAY_MS = 86_400_000;
@@ -21,16 +20,13 @@ interface Review {
 }
 
 async function snapshot(commit: string): Promise<Snapshot> {
-	const { tree, truncated } = await githubJson<{ tree: { path: string; type: string; sha: string }[]; truncated: boolean }>(
-		`${REPOSITORY}/git/trees/${commit}?recursive=1`,
-	);
-	if (truncated) throw new Error('GitHub shortened the list of files, so the versions cannot be compared');
+	const tree = await listTree(commit);
 	const entries = (type: string): Map<string, string> =>
 		new Map(tree.filter((entry) => entry.type === type).map(({ path, sha }) => [path, sha]));
 	return { files: entries('blob'), folders: entries('tree') };
 }
 
-const { sha: latest } = await githubJson<{ sha: string }>(`${REPOSITORY}/commits/main`);
+const latest = await latestCommit();
 if (process.argv.includes('--reviewed')) {
 	const review: Review = { commit: latest, date: new Date().toISOString().slice(0, 10) };
 	writeFileSync(REVIEW_FILE, `${JSON.stringify(review, null, '\t')}\n`);
