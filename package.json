@@ -17,7 +17,7 @@
 		"guide:status": "node scripts/guide-status.ts",
 		"format": "prettier --write .",
 		"check": "prettier --check . && eslint . && tsc && vitest run",
-		"test:e2e": "playwright test"
+		"test:e2e": "node scripts/prepare-e2e.ts && playwright test"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

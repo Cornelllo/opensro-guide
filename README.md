@@ -23,13 +23,24 @@ npm run dev      # Start the page, at the address it prints
 | `npm run build`        | Builds the site into `dist/`                                              |
 | `npm run preview`      | Serves `dist/` on this computer                                           |
 | `npm run check`        | Checks formatting, lint, types and unit tests                             |
-| `npm run test:e2e`     | Runs the browser tests against `dist/`, so build first                    |
+| `npm run test:e2e`     | Runs the browser tests against `dist/`, so build first after a change     |
 | `npm run format`       | Formats every file                                                        |
 | `npm run guide:fetch`  | Copies the latest text from OpenSRO                                       |
 | `npm run guide:links`  | Checks that OpenSRO still has every file the page links to, after a build |
 | `npm run guide:status` | Says whether the guide should be reviewed against OpenSRO's code          |
 
-The browser tests need Chromium. Install it once with `npx playwright install chromium`, or set `CHROMIUM_PATH` to a Chromium-based browser you already have.
+The browser tests need Chromium. The first run downloads it to Playwright's own folder, outside this repository. To use a Chromium-based browser you already have instead, set `CHROMIUM_PATH` to its program file. If Chromium does not start on Linux because system libraries are missing, `npx playwright install-deps chromium` installs them on Debian and Ubuntu.
+
+On Windows, the `npm` commands are the same, but two things differ in PowerShell:
+
+- **Variables**, such as `SITE_URL` and `CHROMIUM_PATH`, are set on a line of their own, and stay set until you close the window:
+
+  ```powershell
+  $env:SITE_URL = 'https://example.org/guide/'
+  npm run build
+  ```
+
+- **`&&`** between two commands does not work in Windows PowerShell 5.1, which comes with Windows. Run the commands one after the other instead.
 
 ## How it stays up to date
 
@@ -82,7 +93,7 @@ The page carries its own Content Security Policy, so no headers are required. If
 | [`index.html`](index.html) | The page, with the map's steps. The `guide:` comments are filled in during the build   |
 | [`content/`](content)      | The copy of the text, and which commit it came from                                    |
 | [`build/`](build)          | Turns the text into HTML and its diagrams into pictures, during the build              |
-| [`scripts/`](scripts)      | The commands that fetch the text and check the links                                   |
+| [`scripts/`](scripts)      | The commands that fetch the text, check the links and prepare the browser tests        |
 | [`src/`](src)              | What runs in the browser: the map, the theme button, the styles and the desert picture |
 | [`public/`](public)        | Files copied to `dist/` unchanged                                                      |
 | [`tests/`](tests)          | Unit tests, and browser tests that serve the page from a folder                        |
