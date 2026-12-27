@@ -68,9 +68,11 @@ Three things on GitHub can stop the job:
 
 ## Publishing
 
-Publishing is not set up, because it depends on where the page will live. Whatever you use, the build command is `npm run build` and the folder to publish is `dist/`.
+[`pages.yml`](.github/workflows/pages.yml) publishes the page to GitHub Pages, at <https://cornelllo.github.io/opensro-guide/>. It runs after every push to `main` and after every daily update. In a copy of this repository, first set **Settings → Pages → Source** to **GitHub Actions**.
 
-Set `SITE_URL` to the page's full address when you build. It adds the tags that search engines and link previews need. Without it, the page works but leaves them out.
+To host the page somewhere else, the build command is `npm run build` and the folder to publish is `dist/`.
+
+Set `SITE_URL` to the page's full address when you build. `pages.yml` does this itself, with the address GitHub gives it. It adds the tags that search engines and link previews need. Without it, the page works but leaves them out.
 
 ```sh
 SITE_URL=https://example.org/guide/ npm run build
@@ -81,7 +83,7 @@ To publish the daily updates too, pick the row that fits:
 | Where it is hosted                                                  | What to do                                                                                                                                                                                                                                |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A service that builds from the repository, as Netlify and Vercel do | Connect the repository. The daily push to `main` should start a build like any other push                                                                                                                                                 |
-| Anywhere a GitHub workflow can upload to, including GitHub Pages    | Add a workflow that builds and uploads `dist/`. **Start it on `push` and also on `workflow_run` of "Update the guide"**, because GitHub starts no `push` workflow for a push that another workflow made with its own token                |
+| Anywhere a GitHub workflow can upload to, as `pages.yml` does       | Add a workflow that builds and uploads `dist/`. **Start it on `push` and also on `workflow_run` of "Update the guide"**, because GitHub starts no `push` workflow for a push that another workflow made with its own token                |
 | Your own server, without GitHub Actions                             | Run `npm run guide:fetch && npm run build` from a daily timer such as cron, then copy `dist/` to the web server's folder. The text is then updated on that server only, so `update.yml` can be deleted. Run `npm run guide:links` as well |
 
 The page carries its own Content Security Policy, so no headers are required. If your server can set headers, these are worth adding: `X-Content-Type-Options: nosniff`, `Content-Security-Policy: frame-ancestors 'none'`, and a long `Cache-Control` for `assets/` only, whose file names change with their content.

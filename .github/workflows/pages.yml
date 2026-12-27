@@ -1,0 +1,51 @@
+name: Publish to GitHub Pages
+
+# Builds the site and publishes dist/. The repository's Pages source must be "GitHub Actions":
+# Settings -> Pages -> Build and deployment -> Source.
+on:
+  push:
+    branches: [main]
+  # The daily job's own push starts no workflow, so this one also starts when that job ends. It starts after a failed
+  # job too, because the job checks the links last, after it has pushed the new text.
+  workflow_run:
+    workflows: ['Update the guide']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One at a time. A publish that has started is allowed to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      # GitHub gives the address, so it stays right if the repository moves or gets its own domain.
+      - run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v5
