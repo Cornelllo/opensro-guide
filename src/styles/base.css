@@ -1,0 +1,211 @@
+@import './fonts.css';
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+/* The colours of the diagrams are in build/palette.ts. Keep them the same there. */
+:root {
+	color-scheme: light;
+	--bg: #e3ecf6;
+	--surface: #fafcff;
+	--ink: #14264d;
+	--muted: #4d6186;
+	--line: #14264d;
+	--hairline: #c2cfe2;
+	--accent: #ffc27d;
+	--accent-ink: #14264d;
+	--link: #1f55b8;
+	--button-side: #14264d;
+	--sans: 'Outfit', sans-serif;
+	--gutter: clamp(1rem, 3vw, 2.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		color-scheme: dark;
+		--bg: #0d1732;
+		--surface: #18264a;
+		--ink: #e8effc;
+		--muted: #9db0d3;
+		--line: #6d84b4;
+		--hairline: #30426e;
+		--link: #9cc6ff;
+		--button-side: #050a1a;
+	}
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #0d1732;
+	--surface: #18264a;
+	--ink: #e8effc;
+	--muted: #9db0d3;
+	--line: #6d84b4;
+	--hairline: #30426e;
+	--link: #9cc6ff;
+	--button-side: #050a1a;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100svh;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: var(--sans);
+	line-height: 1.5;
+	overflow-x: hidden;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+a {
+	color: var(--link);
+}
+
+h1 {
+	font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+	font-weight: 600;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+h2 {
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+:focus-visible {
+	outline: 3px solid var(--link);
+	outline-offset: 3px;
+}
+
+/* Header */
+.site-header {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem 2rem;
+	padding: 1rem var(--gutter);
+}
+
+.site-name {
+	font-size: 1.125rem;
+	font-weight: 600;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.site-header nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.5rem;
+}
+
+.site-header nav a {
+	padding: 0.25rem 0;
+	color: var(--muted);
+	text-decoration: none;
+	border-bottom: 2px solid transparent;
+}
+
+.site-header nav a:hover {
+	color: var(--ink);
+}
+
+#theme-toggle {
+	margin-left: auto;
+}
+
+/* Buttons are small blocks: pressing one pushes it down. */
+.button {
+	font: inherit;
+	font-size: 0.9375rem;
+	line-height: 1.2;
+	white-space: nowrap;
+	color: var(--ink);
+	background: var(--surface);
+	border: 1.5px solid var(--line);
+	border-radius: 4px;
+	padding: 0.5rem 0.875rem;
+	cursor: pointer;
+}
+
+.button {
+	display: inline-block;
+	text-align: center;
+	text-decoration: none;
+	box-shadow: 0 3px 0 var(--button-side);
+	transition:
+		transform 0.1s,
+		box-shadow 0.1s;
+}
+
+.button:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 0 var(--button-side);
+}
+
+.button:active {
+	transform: translateY(3px);
+	box-shadow: 0 0 0 var(--button-side);
+}
+
+.button.primary,
+.button[aria-pressed='true'] {
+	background: var(--accent);
+	color: var(--accent-ink);
+}
+
+.page {
+	width: 100%;
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 1rem var(--gutter) 3rem;
+}
+
+.site-footer {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.25rem 2rem;
+	margin-top: auto;
+	padding: 1rem var(--gutter);
+	font-size: 0.875rem;
+	color: var(--muted);
+}
+
+.site-footer strong {
+	font-weight: 600;
+	color: var(--ink);
+}
+
+@media (max-width: 860px) {
+	.site-header {
+		flex-wrap: wrap;
+	}
+
+	.site-header nav {
+		order: 1;
+		width: 100%;
+		gap: 0.25rem 1.25rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

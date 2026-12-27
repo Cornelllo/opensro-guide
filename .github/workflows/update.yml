@@ -1,0 +1,53 @@
+name: Update the guide
+
+# Once a day, copies the architecture guide from OpenSRO if it changed, and pushes it to main. If anything fails,
+# nothing is pushed. GitHub emails about the failure to whoever last changed the schedule below.
+#
+# This does not publish the site. A push made here starts no other workflow, so read "Publishing" in README.md
+# before you add a workflow that does.
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run guide:fetch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - id: guide
+        run: git diff --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - run: npm run build
+      # The same checks as in ci.yml, which does not run for a push made here.
+      - if: steps.guide.outputs.changed
+        run: |
+          npm run check
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - if: steps.guide.outputs.changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --message 'docs: update the guide' -- content
+          git push
+      # Last, so that a broken link is reported without holding back the new text.
+      - run: npm run guide:links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
