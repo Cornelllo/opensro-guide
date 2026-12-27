@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import { drawDiagram, type Diagram } from './diagrams.ts';
-import { GUIDE_FILE, readSource } from './files.ts';
+import { GUIDE_FILE, SCENE_FILE, readSource } from './files.ts';
 import { diagramSources, renderGuide } from './render.ts';
 
 /**
@@ -37,6 +37,7 @@ export async function fillPage(page: string, siteUrl?: string): Promise<string> 
 		address: siteUrl ? addressTags(siteUrl) : '',
 		contents: sections.map(({ id, title }) => `<li><a href="#${id}">${title}</a></li>`).join(''),
 		date,
+		scene: readFileSync(SCENE_FILE, 'utf8'),
 		text: html,
 		source: `<a href="${file}">ARCHITECTURE.md</a>, version of <time datetime="${date}">${date}</time>`,
 	};

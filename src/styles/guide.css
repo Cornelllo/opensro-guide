@@ -1,11 +1,107 @@
+/* The desert that the page starts in. Its front dune has the colour of the page, so the page continues it. */
+.hero {
+	position: relative;
+	padding-bottom: clamp(10rem, 14vw, 17rem);
+	overflow: hidden;
+	background: linear-gradient(var(--sky), var(--sky-low) 80%);
+}
+
+.scene {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	height: clamp(13rem, 27vw, 32rem);
+	/* The dunes go on to the left of the picture, for wide screens. The hero cuts off the rest. */
+	overflow: visible;
+}
+
+.stars {
+	fill: none;
+	stroke: var(--sun);
+	stroke-width: 4;
+	stroke-linecap: round;
+	opacity: var(--stars);
+}
+
+.sun {
+	fill: var(--sun);
+}
+
+.far {
+	fill: var(--far);
+}
+
+.dune-far {
+	fill: var(--dune-far);
+}
+
+.dune {
+	fill: var(--dune);
+}
+
+.shade {
+	fill: var(--shade);
+}
+
+.front {
+	fill: var(--bg);
+}
+
+.caravan {
+	color: var(--figure);
+}
+
+.cloth {
+	fill: #c8452c;
+}
+
+.trim {
+	fill: #f3c66f;
+}
+
+.water {
+	fill: var(--water);
+}
+
+.glint {
+	fill: none;
+	stroke: var(--glint);
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+
+.leaves {
+	fill: var(--leaf);
+}
+
+.trunk {
+	fill: var(--trunk);
+}
+
+/* Above the scene, which comes later in the page. */
 .intro {
-	margin-bottom: 1.5rem;
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 1rem var(--gutter) 0;
 }
 
 .intro p {
-	max-width: 65ch;
+	max-width: 34rem;
 	margin-top: 0.75rem;
 	font-size: 1.125rem;
+}
+
+/* A band of glazed tiles between the map and the text */
+.tiles {
+	height: 48px;
+	background: url('./tiles.svg') center / 48px;
+}
+
+.tiles + .page {
+	padding-top: 3rem;
 }
 
 /* The map and the step beside it */
@@ -13,7 +109,6 @@
 	display: grid;
 	grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
 	gap: 1.25rem 2.5rem;
-	margin-bottom: 3.5rem;
 }
 
 .tabs {
@@ -100,6 +195,8 @@
 }
 
 .journey strong {
+	font-family: var(--display);
+	font-size: 1.5rem;
 	font-weight: 600;
 }
 
@@ -170,7 +267,8 @@
 
 .text > h2 {
 	margin-top: 3.5rem;
-	font-size: 1.75rem;
+	font-family: var(--display);
+	font-size: 2.125rem;
 }
 
 .text > h2:first-child {
@@ -179,7 +277,8 @@
 
 .text > h3 {
 	margin-top: 2rem;
-	font-size: 1.25rem;
+	font-family: var(--display);
+	font-size: 1.4375rem;
 	font-weight: 600;
 }
 
@@ -271,6 +370,11 @@
 	.explorer,
 	.guide {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* They would be behind the text here. */
+	.stars {
+		display: none;
 	}
 
 	.map {

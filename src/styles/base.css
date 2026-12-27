@@ -11,44 +11,84 @@
 /* The colours of the diagrams are in build/palette.ts. Keep them the same there. */
 :root {
 	color-scheme: light;
-	--bg: #e3ecf6;
-	--surface: #fafcff;
-	--ink: #14264d;
-	--muted: #4d6186;
-	--line: #14264d;
-	--hairline: #c2cfe2;
-	--accent: #ffc27d;
-	--accent-ink: #14264d;
-	--link: #1f55b8;
-	--button-side: #14264d;
+	--bg: #f7dfae;
+	--surface: #fff7e3;
+	--ink: #3a1f12;
+	--muted: #6b4729;
+	--line: #8a5227;
+	--hairline: #dcb878;
+	--accent: #3fc1b3;
+	--accent-ink: #10302f;
+	--link: #0a5a61;
+	--button-side: #a4602a;
+	--sky: #7fd0cc;
+	--sky-low: #fdeac0;
+	--sun: #fff6d8;
+	--far: #d9a468;
+	--dune-far: #eeb768;
+	--dune: #e29a48;
+	--shade: #c97b35;
+	--water: #1f9f9c;
+	--glint: #c9f3e6;
+	--leaf: #2d6b3f;
+	--trunk: #7a4524;
+	--figure: #5a2d17;
+	--stars: 0;
 	--sans: 'Outfit', sans-serif;
+	--display: 'El Messiri', 'Outfit', sans-serif;
 	--gutter: clamp(1rem, 3vw, 2.5rem);
 }
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
 		color-scheme: dark;
-		--bg: #0d1732;
-		--surface: #18264a;
-		--ink: #e8effc;
-		--muted: #9db0d3;
-		--line: #6d84b4;
-		--hairline: #30426e;
-		--link: #9cc6ff;
-		--button-side: #050a1a;
+		--bg: #0b2529;
+		--surface: #153b40;
+		--ink: #fbecca;
+		--muted: #c5b78f;
+		--line: #5b9490;
+		--hairline: #2c565a;
+		--link: #f6c667;
+		--button-side: #04120f;
+		--sky: #0c1233;
+		--sky-low: #25606a;
+		--sun: #fdf0c8;
+		--far: #3d7f86;
+		--dune-far: #2b5a62;
+		--dune: #1f4850;
+		--shade: #163a42;
+		--water: #2fa39e;
+		--glint: #d6fff0;
+		--leaf: #0c3029;
+		--trunk: #0a211f;
+		--figure: #07181b;
+		--stars: 1;
 	}
 }
 
 :root[data-theme='dark'] {
 	color-scheme: dark;
-	--bg: #0d1732;
-	--surface: #18264a;
-	--ink: #e8effc;
-	--muted: #9db0d3;
-	--line: #6d84b4;
-	--hairline: #30426e;
-	--link: #9cc6ff;
-	--button-side: #050a1a;
+	--bg: #0b2529;
+	--surface: #153b40;
+	--ink: #fbecca;
+	--muted: #c5b78f;
+	--line: #5b9490;
+	--hairline: #2c565a;
+	--link: #f6c667;
+	--button-side: #04120f;
+	--sky: #0c1233;
+	--sky-low: #25606a;
+	--sun: #fdf0c8;
+	--far: #3d7f86;
+	--dune-far: #2b5a62;
+	--dune: #1f4850;
+	--shade: #163a42;
+	--water: #2fa39e;
+	--glint: #d6fff0;
+	--leaf: #0c3029;
+	--trunk: #0a211f;
+	--figure: #07181b;
+	--stars: 1;
 }
 
 body {
@@ -72,10 +112,10 @@ a {
 }
 
 h1 {
-	font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+	font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
 	font-weight: 600;
 	line-height: 1.1;
-	letter-spacing: -0.02em;
+	font-family: var(--display);
 	text-wrap: balance;
 }
 
@@ -96,10 +136,13 @@ h2 {
 	align-items: center;
 	gap: 0.75rem 2rem;
 	padding: 1rem var(--gutter);
+	/* The hero below it starts with the same colour. */
+	background: var(--sky);
 }
 
 .site-name {
-	font-size: 1.125rem;
+	font-family: var(--display);
+	font-size: 1.375rem;
 	font-weight: 600;
 	color: var(--ink);
 	text-decoration: none;
@@ -113,13 +156,13 @@ h2 {
 
 .site-header nav a {
 	padding: 0.25rem 0;
-	color: var(--muted);
+	color: var(--ink);
 	text-decoration: none;
 	border-bottom: 2px solid transparent;
 }
 
 .site-header nav a:hover {
-	color: var(--ink);
+	border-bottom-color: currentcolor;
 }
 
 #theme-toggle {
@@ -170,7 +213,7 @@ h2 {
 	width: 100%;
 	max-width: 1280px;
 	margin: 0 auto;
-	padding: 1rem var(--gutter) 3rem;
+	padding: 1.5rem var(--gutter) 3rem;
 }
 
 .site-footer {

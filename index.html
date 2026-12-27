@@ -18,8 +18,8 @@
 		<!-- guide:address -->
 
 		<link rel="icon" type="image/svg+xml" href="/icon.svg" />
-		<meta name="theme-color" content="#e3ecf6" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#0d1732" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#7fd0cc" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0c1233" media="(prefers-color-scheme: dark)" />
 		<script src="/theme-init.js"></script>
 		<link rel="stylesheet" href="/src/styles/base.css" />
 		<link rel="stylesheet" href="/src/styles/guide.css" />
@@ -48,219 +48,229 @@
 			</nav>
 			<button type="button" id="theme-toggle" class="button">Dark mode</button>
 		</header>
-
-		<main class="page">
-			<div class="intro">
-				<h1>How OpenSRO works</h1>
-				<p>
-					<a href="https://github.com/opensro-dev/opensro">OpenSRO</a> rebuilds Silkroad Online, a Windows game, so that it runs in a web
-					browser. Pick a journey and step through it. You need no knowledge of the game or the code.
-				</p>
+		<main>
+			<div class="hero">
+				<div class="intro">
+					<h1>How OpenSRO works</h1>
+					<p>
+						<a href="https://github.com/opensro-dev/opensro">OpenSRO</a> rebuilds Silkroad Online, a Windows game, so that it runs in a web
+						browser. Pick a journey and step through it. You need no knowledge of the game or the code.
+					</p>
+				</div>
+				<!-- guide:scene -->
 			</div>
 
-			<!-- Starts as src/map.ts leaves it, so that nothing moves when the script arrives. -->
-			<section class="explorer" aria-label="Map of the system">
-				<div class="tabs" id="tabs">
-					<button type="button" class="button" aria-pressed="true">Follow a click</button
-					><button type="button" class="button" aria-pressed="false">Follow a login</button
-					><button type="button" class="button" aria-pressed="false">Follow a game file</button>
-				</div>
-				<div class="map" id="map">
-					<div class="node to" id="map-screen"><strong>Screen</strong> <span>browser main thread</span></div>
-					<div class="node" id="map-sim"><strong>Simulation</strong> <span>browser worker</span></div>
-					<div class="node" id="map-assets"><strong>Assets</strong> <span>browser worker</span></div>
-					<div class="node" id="map-agent"><strong>Agent</strong> <span>login server</span></div>
-					<div class="node" id="map-world"><strong>GameWorld</strong> <span>world server</span></div>
-					<div class="node" id="map-pipe"><strong>Pipeline</strong> <span>runs once, on your computer</span></div>
-					<div class="node" id="map-accounts"><strong>Accounts</strong> <span>SQLite file</span></div>
-					<div class="node" id="map-store"><strong>World data</strong> <span>SQLite file</span></div>
-					<div class="node" id="map-others"><strong>Other players</strong> <span>their browsers</span></div>
-					<svg id="arrow" aria-hidden="true">
-						<defs>
-							<marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-								<path d="M0 0L10 5L0 10z" />
-							</marker>
-						</defs>
-						<line marker-end="url(#arrow-head)" />
-					</svg>
-				</div>
-				<div class="step" aria-live="polite">
-					<p class="count" id="count">Step 1 of 6</p>
-					<div id="journeys">
-						<ol class="journey">
-							<li data-from="screen" data-to="screen">
-								<strong>You click on the ground</strong>
-								<p>
-									The main thread turns the click into a point in the world. Where it can, it starts the walk in that same frame, before the
-									server has answered. This is a prediction.
-								</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/movement/local-mover.ts"
-									>movement/local-mover.ts</a
-								>
-							</li>
-							<li data-from="screen" data-to="sim" hidden>
-								<strong>The click goes to the worker</strong>
-								<p>The simulation worker owns the conversation with the server, so drawing never waits for the network.</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/simulation/host.ts"
-									>simulation/host.ts</a
-								>
-							</li>
-							<li data-from="sim" data-to="world" hidden>
-								<strong>A small binary message</strong>
-								<p>
-									The worker packs the request into a few bytes. It starts with a number, the opcode, that says what kind of message it is.
-								</p>
-								<a
-									href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/simulation/worker/network/network.ts"
-									>network/network.ts</a
-								>
-							</li>
-							<li data-from="world" data-to="world" hidden>
-								<strong>The server decides</strong>
-								<p>
-									It finds the handler registered for that opcode. The handler checks that the walk is allowed and where the path ends, then
-									updates the world.
-								</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/game/world/movement/runtime.go"
-									>movement/runtime.go</a
-								>
-							</li>
-							<li data-from="world" data-to="sim" hidden>
-								<strong>Accepted, or corrected</strong>
-								<p>The answer goes back. If it differs from the prediction, the server wins.</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/game/world/movement/prediction.go"
-									>movement/prediction.go</a
-								>
-							</li>
-							<li data-from="world" data-to="others" hidden>
-								<strong>Everyone nearby hears about it</strong>
-								<p>On the next tick, at most 100 ms later, each nearby player gets the new path. Their browsers draw the walk.</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/game/world/simulation/tick.go"
-									>simulation/tick.go</a
-								>
-							</li>
-						</ol>
-						<ol class="journey" hidden>
-							<li data-from="screen" data-to="sim" hidden>
-								<strong>You type a name and password</strong>
-								<p>The login screen hands them to the simulation worker, which owns the session.</p>
-								<a
-									href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/simulation/worker/session/session.ts"
-									>session/session.ts</a
-								>
-							</li>
-							<li data-from="sim" data-to="agent" hidden>
-								<strong>An ordinary web request</strong>
-								<p>The worker sends them to the Agent over HTTP.</p>
-								<a
-									href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/simulation/worker/session/http/http.ts"
-									>http/http.ts</a
-								>
-							</li>
-							<li data-from="agent" data-to="accounts" hidden>
-								<strong>The password is checked</strong>
-								<p>
-									The Agent compares it with a stored hash, never with the password itself. Then it signs a session that is valid for 12
-									hours.
-								</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/security/auth/accounts.go"
-									>auth/accounts.go</a
-								>
-							</li>
-							<li data-from="agent" data-to="world" hidden>
-								<strong>Characters and tickets</strong>
-								<p>
-									The Agent passes your requests to the world you chose: first the character list, then a ticket. The GameWorld makes the
-									ticket, and it works once.
-								</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/agent/api/transport_admission.go"
-									>api/transport_admission.go</a
-								>
-							</li>
-							<li data-from="sim" data-to="world" hidden>
-								<strong>The game connection opens</strong>
-								<p>The worker connects directly to the GameWorld and shows the ticket. A second one-use ticket names your character.</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/transport/doc.go">transport/doc.go</a>
-							</li>
-							<li data-from="store" data-to="world" hidden>
-								<strong>Your character is found</strong>
-								<p>
-									The GameWorld read its whole database into memory when it started, so your character is already there: position, items,
-									skills and quests.
-								</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/data/store/doc.go">store/doc.go</a>
-							</li>
-							<li data-from="world" data-to="sim" hidden>
-								<strong>You are in the world</strong>
-								<p>
-									The server sends your character and everything around it. If the connection drops, it keeps your place for 30 seconds.
-								</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/game/enterworld">game/enterworld</a>
-							</li>
-						</ol>
-						<ol class="journey" hidden>
-							<li data-from="pipe" data-to="pipe" hidden>
-								<strong>The original files are read</strong>
-								<p>The pipeline opens the original .pk2 archives in place. It never changes them.</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/scripts/lib/pk2.mjs">lib/pk2.mjs</a>
-							</li>
-							<li data-from="pipe" data-to="assets" hidden>
-								<strong>Files for the browser</strong>
-								<p>
-									Models, textures, maps and sounds are converted and grouped into packs. A manifest lists every file with its SHA-256
-									fingerprint.
-								</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/docs/architecture/ASSET_DELIVERY.md"
-									>architecture/ASSET_DELIVERY.md</a
-								>
-							</li>
-							<li data-from="pipe" data-to="world" hidden>
-								<strong>Tables for the server</strong>
-								<p>Items, monsters and collision maps go to the server, which checks them when it starts.</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/scripts/build/server">build/server</a>
-							</li>
-							<li data-from="screen" data-to="assets" hidden>
-								<strong>You walk into a new area</strong>
-								<p>The main thread asks the asset worker for the files that the area needs.</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/assets/assets.ts"
-									>assets/assets.ts</a
-								>
-							</li>
-							<li data-from="assets" data-to="assets" hidden>
-								<strong>Fetch, check, keep</strong>
-								<p>
-									The worker looks in the browser cache first. Otherwise it downloads just the part of the pack it needs, checks the
-									fingerprint and stores the file.
-								</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/assets/worker/packs/packs.ts"
-									>packs/packs.ts</a
-								>
-							</li>
-							<li data-from="assets" data-to="screen" hidden>
-								<strong>Drawn by the graphics card</strong>
-								<p>The decoded model or texture goes to the main thread, which uploads it and draws it with WebGPU.</p>
-								<a href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/renderer/renderer.ts"
-									>renderer/renderer.ts</a
-								>
-							</li>
-						</ol>
+			<div class="page">
+				<!-- Starts as src/map.ts leaves it, so that nothing moves when the script arrives. -->
+				<section class="explorer" aria-label="Map of the system">
+					<div class="tabs" id="tabs">
+						<button type="button" class="button" aria-pressed="true">Follow a click</button
+						><button type="button" class="button" aria-pressed="false">Follow a login</button
+						><button type="button" class="button" aria-pressed="false">Follow a game file</button>
 					</div>
-					<div class="step-buttons">
-						<button type="button" class="button" id="back" disabled>Back</button>
-						<button type="button" class="button primary" id="next">Next step</button>
+					<div class="map" id="map">
+						<div class="node to" id="map-screen"><strong>Screen</strong> <span>browser main thread</span></div>
+						<div class="node" id="map-sim"><strong>Simulation</strong> <span>browser worker</span></div>
+						<div class="node" id="map-assets"><strong>Assets</strong> <span>browser worker</span></div>
+						<div class="node" id="map-agent"><strong>Agent</strong> <span>login server</span></div>
+						<div class="node" id="map-world"><strong>GameWorld</strong> <span>world server</span></div>
+						<div class="node" id="map-pipe"><strong>Pipeline</strong> <span>runs once, on your computer</span></div>
+						<div class="node" id="map-accounts"><strong>Accounts</strong> <span>SQLite file</span></div>
+						<div class="node" id="map-store"><strong>World data</strong> <span>SQLite file</span></div>
+						<div class="node" id="map-others"><strong>Other players</strong> <span>their browsers</span></div>
+						<svg id="arrow" aria-hidden="true">
+							<defs>
+								<marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+									<path d="M0 0L10 5L0 10z" />
+								</marker>
+							</defs>
+							<line marker-end="url(#arrow-head)" />
+						</svg>
 					</div>
-				</div>
-			</section>
+					<div class="step" aria-live="polite">
+						<p class="count" id="count">Step 1 of 6</p>
+						<div id="journeys">
+							<ol class="journey">
+								<li data-from="screen" data-to="screen">
+									<strong>You click on the ground</strong>
+									<p>
+										The main thread turns the click into a point in the world. Where it can, it starts the walk in that same frame, before
+										the server has answered. This is a prediction.
+									</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/movement/local-mover.ts"
+										>movement/local-mover.ts</a
+									>
+								</li>
+								<li data-from="screen" data-to="sim" hidden>
+									<strong>The click goes to the worker</strong>
+									<p>The simulation worker owns the conversation with the server, so drawing never waits for the network.</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/simulation/host.ts"
+										>simulation/host.ts</a
+									>
+								</li>
+								<li data-from="sim" data-to="world" hidden>
+									<strong>A small binary message</strong>
+									<p>
+										The worker packs the request into a few bytes. It starts with a number, the opcode, that says what kind of message it
+										is.
+									</p>
+									<a
+										href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/simulation/worker/network/network.ts"
+										>network/network.ts</a
+									>
+								</li>
+								<li data-from="world" data-to="world" hidden>
+									<strong>The server decides</strong>
+									<p>
+										It finds the handler registered for that opcode. The handler checks that the walk is allowed and where the path ends,
+										then updates the world.
+									</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/game/world/movement/runtime.go"
+										>movement/runtime.go</a
+									>
+								</li>
+								<li data-from="world" data-to="sim" hidden>
+									<strong>Accepted, or corrected</strong>
+									<p>The answer goes back. If it differs from the prediction, the server wins.</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/game/world/movement/prediction.go"
+										>movement/prediction.go</a
+									>
+								</li>
+								<li data-from="world" data-to="others" hidden>
+									<strong>Everyone nearby hears about it</strong>
+									<p>On the next tick, at most 100 ms later, each nearby player gets the new path. Their browsers draw the walk.</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/game/world/simulation/tick.go"
+										>simulation/tick.go</a
+									>
+								</li>
+							</ol>
+							<ol class="journey" hidden>
+								<li data-from="screen" data-to="sim" hidden>
+									<strong>You type a name and password</strong>
+									<p>The login screen hands them to the simulation worker, which owns the session.</p>
+									<a
+										href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/simulation/worker/session/session.ts"
+										>session/session.ts</a
+									>
+								</li>
+								<li data-from="sim" data-to="agent" hidden>
+									<strong>An ordinary web request</strong>
+									<p>The worker sends them to the Agent over HTTP.</p>
+									<a
+										href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/simulation/worker/session/http/http.ts"
+										>http/http.ts</a
+									>
+								</li>
+								<li data-from="agent" data-to="accounts" hidden>
+									<strong>The password is checked</strong>
+									<p>
+										The Agent compares it with a stored hash, never with the password itself. Then it signs a session that is valid for 12
+										hours.
+									</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/security/auth/accounts.go"
+										>auth/accounts.go</a
+									>
+								</li>
+								<li data-from="agent" data-to="world" hidden>
+									<strong>Characters and tickets</strong>
+									<p>
+										The Agent passes your requests to the world you chose: first the character list, then a ticket. The GameWorld makes the
+										ticket, and it works once.
+									</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/agent/api/transport_admission.go"
+										>api/transport_admission.go</a
+									>
+								</li>
+								<li data-from="sim" data-to="world" hidden>
+									<strong>The game connection opens</strong>
+									<p>The worker connects directly to the GameWorld and shows the ticket. A second one-use ticket names your character.</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/transport/doc.go">transport/doc.go</a>
+								</li>
+								<li data-from="store" data-to="world" hidden>
+									<strong>Your character is found</strong>
+									<p>
+										The GameWorld read its whole database into memory when it started, so your character is already there: position, items,
+										skills and quests.
+									</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/data/store/doc.go">store/doc.go</a>
+								</li>
+								<li data-from="world" data-to="sim" hidden>
+									<strong>You are in the world</strong>
+									<p>
+										The server sends your character and everything around it. If the connection drops, it keeps your place for 30 seconds.
+									</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/apps/server/internal/game/enterworld">game/enterworld</a>
+								</li>
+							</ol>
+							<ol class="journey" hidden>
+								<li data-from="pipe" data-to="pipe" hidden>
+									<strong>The original files are read</strong>
+									<p>The pipeline opens the original .pk2 archives in place. It never changes them.</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/scripts/lib/pk2.mjs">lib/pk2.mjs</a>
+								</li>
+								<li data-from="pipe" data-to="assets" hidden>
+									<strong>Files for the browser</strong>
+									<p>
+										Models, textures, maps and sounds are converted and grouped into packs. A manifest lists every file with its SHA-256
+										fingerprint.
+									</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/docs/architecture/ASSET_DELIVERY.md"
+										>architecture/ASSET_DELIVERY.md</a
+									>
+								</li>
+								<li data-from="pipe" data-to="world" hidden>
+									<strong>Tables for the server</strong>
+									<p>Items, monsters and collision maps go to the server, which checks them when it starts.</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/scripts/build/server">build/server</a>
+								</li>
+								<li data-from="screen" data-to="assets" hidden>
+									<strong>You walk into a new area</strong>
+									<p>The main thread asks the asset worker for the files that the area needs.</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/assets/assets.ts"
+										>assets/assets.ts</a
+									>
+								</li>
+								<li data-from="assets" data-to="assets" hidden>
+									<strong>Fetch, check, keep</strong>
+									<p>
+										The worker looks in the browser cache first. Otherwise it downloads just the part of the pack it needs, checks the
+										fingerprint and stores the file.
+									</p>
+									<a
+										href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/assets/worker/packs/packs.ts"
+										>packs/packs.ts</a
+									>
+								</li>
+								<li data-from="assets" data-to="screen" hidden>
+									<strong>Drawn by the graphics card</strong>
+									<p>The decoded model or texture goes to the main thread, which uploads it and draws it with WebGPU.</p>
+									<a href="https://github.com/opensro-dev/opensro/tree/main/apps/client-next/src/engine/runtime/renderer/renderer.ts"
+										>renderer/renderer.ts</a
+									>
+								</li>
+							</ol>
+						</div>
+						<div class="step-buttons">
+							<button type="button" class="button" id="back" disabled>Back</button>
+							<button type="button" class="button primary" id="next">Next step</button>
+						</div>
+					</div>
+				</section>
+			</div>
 
-			<div class="guide">
-				<nav class="contents" aria-label="Sections of the guide">
-					<ol>
-						<!-- guide:contents -->
-					</ol>
-				</nav>
-				<article class="text" id="guide">
-					<!-- guide:text -->
-				</article>
+			<div class="tiles"></div>
+
+			<div class="page">
+				<div class="guide">
+					<nav class="contents" aria-label="Sections of the guide">
+						<ol>
+							<!-- guide:contents -->
+						</ol>
+					</nav>
+					<article class="text" id="guide">
+						<!-- guide:text -->
+					</article>
+				</div>
 			</div>
 		</main>
 

@@ -21,6 +21,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@fontsource/el-messiri": "^5.3.1",
 		"@fontsource/outfit": "^6.0.0",
 		"@playwright/test": "^1.66.1",
 		"@types/markdown-it": "^14.2.0",

@@ -5,7 +5,7 @@ A web page that explains how [OpenSRO](https://github.com/opensro-dev/opensro) w
 - **A map** at the top, where you step through a click, a login and a game file.
 - **The text** of OpenSRO's own [`docs/architecture/ARCHITECTURE.md`](https://github.com/opensro-dev/opensro/blob/main/docs/architecture/ARCHITECTURE.md), which this repository copies once a day.
 
-![The map](public/preview.jpg)
+![The top of the page: a caravan nearing an oasis](public/preview.jpg)
 
 The result is a folder of static files. It needs no server code, works on any web host and in any folder of a site, and loads nothing from other sites.
 
@@ -77,18 +77,18 @@ The page carries its own Content Security Policy, so no headers are required. If
 
 ## Where things are
 
-| Path                       | What it is                                                                           |
-| -------------------------- | ------------------------------------------------------------------------------------ |
-| [`index.html`](index.html) | The page, with the map's steps. The `guide:` comments are filled in during the build |
-| [`content/`](content)      | The copy of the text, and which commit it came from                                  |
-| [`build/`](build)          | Turns the text into HTML and its diagrams into pictures, during the build            |
-| [`scripts/`](scripts)      | The commands that fetch the text and check the links                                 |
-| [`src/`](src)              | What runs in the browser: the map, the theme button and the styles                   |
-| [`public/`](public)        | Files copied to `dist/` unchanged                                                    |
-| [`tests/`](tests)          | Unit tests, and browser tests that serve the page from a folder                      |
+| Path                       | What it is                                                                             |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| [`index.html`](index.html) | The page, with the map's steps. The `guide:` comments are filled in during the build   |
+| [`content/`](content)      | The copy of the text, and which commit it came from                                    |
+| [`build/`](build)          | Turns the text into HTML and its diagrams into pictures, during the build              |
+| [`scripts/`](scripts)      | The commands that fetch the text and check the links                                   |
+| [`src/`](src)              | What runs in the browser: the map, the theme button, the styles and the desert picture |
+| [`public/`](public)        | Files copied to `dist/` unchanged                                                      |
+| [`tests/`](tests)          | Unit tests, and browser tests that serve the page from a folder                        |
 
 The text comes from another repository, so [`build/render.ts`](build/render.ts) must keep raw HTML, scripts, inline styles and outside pictures in it out of the page. Unit tests check this.
 
 ## License
 
-[AGPL-3.0](LICENSE), like OpenSRO, whose text it contains. The font is [Outfit](https://github.com/Outfitio/Outfit-Fonts), under the SIL Open Font License.
+[AGPL-3.0](LICENSE), like OpenSRO, whose text it contains. The fonts are [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [El Messiri](https://fonts.google.com/specimen/El+Messiri), under the SIL Open Font License. The desert and the tiles were drawn for this page and contain nothing from the game.

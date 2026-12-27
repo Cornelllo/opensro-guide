@@ -9,6 +9,8 @@ export interface GuideSource {
 	date: string;
 }
 
+/** The desert at the top of the page. */
+export const SCENE_FILE = fileURLToPath(new URL('../src/scene.svg', import.meta.url));
 export const GUIDE_FILE = fileURLToPath(new URL('../content/ARCHITECTURE.md', import.meta.url));
 export const SOURCE_FILE = fileURLToPath(new URL('../content/source.json', import.meta.url));
 

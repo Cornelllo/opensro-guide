@@ -38,6 +38,5 @@ A review is due when a file behind the map is gone, when a main part of the serv
 | How the map behaves and looks, if it needs more boxes or journeys      | [`src/map.ts`](../src/map.ts) and [`src/styles/guide.css`](../src/styles/guide.css)                                                                                                     |
 | The sections that the text must have                                   | `REQUIRED_SECTIONS` in [`build/render.ts`](../build/render.ts)                                                                                                                          |
 | The folders that count as main parts                                   | `WATCHED_FOLDERS` in [`build/review.ts`](../build/review.ts)                                                                                                                            |
-| The preview picture, if the map changed                                | [`public/preview.jpg`](../public/preview.jpg), 1200 × 630 pixels                                                                                                                        |
 
 If a change to the map depends on a pull request in OpenSRO, say so in both, because this page can be published before that one is merged.

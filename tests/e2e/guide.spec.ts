@@ -47,7 +47,7 @@ test('shows the text, and the diagrams in the chosen theme', async ({ page }) =>
 	expect(await pictures.first().getAttribute('src')).not.toBe(light);
 	await page.reload();
 	await expect(page.getByRole('button', { name: 'Light mode' })).toBeVisible();
-	await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(13, 23, 50)');
+	await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(11, 37, 41)');
 });
 
 test('has one main heading and a description that search engines show in full', async ({ page }) => {
