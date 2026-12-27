@@ -4,3 +4,5 @@ test-results
 package-lock.json
 content
 LICENSE
+# Google checks this file to confirm who owns the site, so it must stay as Google made it.
+public/google*.html
