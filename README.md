@@ -18,15 +18,16 @@ npm ci           # Install the exact dependencies
 npm run dev      # Start the page, at the address it prints
 ```
 
-| Command               | What it does                                                              |
-| --------------------- | ------------------------------------------------------------------------- |
-| `npm run build`       | Builds the site into `dist/`                                              |
-| `npm run preview`     | Serves `dist/` on this computer                                           |
-| `npm run check`       | Checks formatting, lint, types and unit tests                             |
-| `npm run test:e2e`    | Runs the browser tests against `dist/`, so build first                    |
-| `npm run format`      | Formats every file                                                        |
-| `npm run guide:fetch` | Copies the latest text from OpenSRO                                       |
-| `npm run guide:links` | Checks that OpenSRO still has every file the page links to, after a build |
+| Command                | What it does                                                              |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `npm run build`        | Builds the site into `dist/`                                              |
+| `npm run preview`      | Serves `dist/` on this computer                                           |
+| `npm run check`        | Checks formatting, lint, types and unit tests                             |
+| `npm run test:e2e`     | Runs the browser tests against `dist/`, so build first                    |
+| `npm run format`       | Formats every file                                                        |
+| `npm run guide:fetch`  | Copies the latest text from OpenSRO                                       |
+| `npm run guide:links`  | Checks that OpenSRO still has every file the page links to, after a build |
+| `npm run guide:status` | Says whether the guide should be reviewed against OpenSRO's code          |
 
 The browser tests need Chromium. Install it once with `npx playwright install chromium`, or set `CHROMIUM_PATH` to a Chromium-based browser you already have.
 
@@ -45,6 +46,8 @@ flowchart LR
 - **The text** is never edited here. Change `ARCHITECTURE.md` in OpenSRO.
 - **The map** is written by hand in [`index.html`](index.html). The last step of the daily job fails if the page links to a file that OpenSRO has moved or deleted.
 - **Renamed sections:** the page needs the sections listed in [`build/render.ts`](build/render.ts). If one is renamed, the job fails and the last good text stays until the list is changed.
+
+The job cannot tell whether the words are still true. When OpenSRO's architecture changes, the text and the map need a review: [docs/guide-review.md](docs/guide-review.md) says when and how. [AGENTS.md](AGENTS.md) makes AI agents check this and offer it.
 
 Three things on GitHub can stop the job:
 

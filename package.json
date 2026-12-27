@@ -14,6 +14,7 @@
 		"preview": "vite preview",
 		"guide:fetch": "node scripts/fetch.ts",
 		"guide:links": "node scripts/check-links.ts",
+		"guide:status": "node scripts/guide-status.ts",
 		"format": "prettier --write .",
 		"check": "prettier --check . && eslint . && tsc && vitest run",
 		"test:e2e": "playwright test"
